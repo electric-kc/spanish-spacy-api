@@ -17,6 +17,10 @@ nlp = spacy.load("es_core_news_sm")
 class TextInput(BaseModel):
     text: str
 
+@app.get("/")
+def root():
+    return {"message": "Spanish spaCy NLP API", "endpoints": ["/analyze", "/health"]}
+
 @app.post("/analyze")
 def analyze_text(input: TextInput):
     doc = nlp(input.text)
@@ -34,4 +38,4 @@ def analyze_text(input: TextInput):
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", "model": "es_core_news_sm"}
